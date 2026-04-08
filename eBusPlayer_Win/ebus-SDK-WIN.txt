@@ -1,2 +1,6 @@
-https://www.jai.com/support-software/jai-software
-https://www.jianguoyun.com/p/DVtEq8wQpdSrBxih_pwGIAA (Password : o1gy9a)
+ebus player latest software:
+For Win: https://www.jai.com/support-software/jetson-ubuntu
+For Linux: https://www.jai.com/support-software/jetson-ubuntu
+
+Preset IMG(Flash and Boot) For PI5,Windows SDK:
+https://www.jianguoyun.com/p/DXuEVqMQpdSrBxiqmp0GIAA (Password: uwpui3)
