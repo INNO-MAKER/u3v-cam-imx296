@@ -55,34 +55,34 @@ For detailed hardware dimensions, connector parameters, and wiring diagrams, ref
 
 ---
 
-## 2. InnoMaker SDK
+## 2. Software: openu3v
 
-The **InnoMaker U3V SDK** (version 2.3.2) is the recommended choice for developers who need direct, low-level camera access and maximum performance. It provides a lightweight Windows 10/11 x64 C/C++ API and a Windows Python package, both built on the same underlying shared library.
+The camera software for the U3V-CAM-IMX296 is **[openu3v](https://github.com/anonymouselojz/openu3v)**, an open-source USB3 Vision SDK with a C library, a Python package and a live camera viewer. The U3V-CAM-IMX296 is one of its verified cameras.
 
-**SDK version**: 2.3.2 — **Last updated**: 2026-08-19
-
-For full installation instructions, package contents, API reference, and code examples, see:
-
-> **[`InnoMaker_SDK/DELIVERY_OVERVIEW.md`](./InnoMaker_SDK/DELIVERY_OVERVIEW.md)**
+*   **Downloads**: [openu3v releases](https://github.com/anonymouselojz/openu3v/releases/latest)
+*   **Website**: [openu3v.dev](https://openu3v.dev)
+*   **Documentation**: [library guide](https://github.com/anonymouselojz/openu3v/blob/main/docs/DLL_USAGE.md) · [external trigger guide](https://github.com/anonymouselojz/openu3v/blob/main/docs/TRIGGER_USAGE.md) · [Python package](https://github.com/anonymouselojz/openu3v/blob/main/python/README.md)
 
 ### Available Packages
 
-| Package | Platform | Description |
-| :--- | :--- | :--- |
-| [`u3v-sdk-2.3.2-windows-x64.zip`](./InnoMaker_SDK/u3v-sdk-2.3.2-windows-x64.zip) | Windows 10/11 x64 | C/C++ SDK + Qt6 viewer, fully self-contained (~24 MB) |
-| [`u3v-sdk-2.3.2-python-windows-x64.zip`](./InnoMaker_SDK/u3v-sdk-2.3.2-python-windows-x64.zip) | Windows 10/11 x64, Python 3.8+ | Python package with the bundled Windows native library (~0.2 MB) |
+Each package contains the camera library, the `u3v_viewer` application and the C examples. Download them from the [latest release](https://github.com/anonymouselojz/openu3v/releases/latest).
 
-### Supported Platforms
+| Package | Platform |
+| :--- | :--- |
+| `openu3v-<version>-windows-x64.zip` | Windows 10 / 11 x64 |
+| `openu3v-<version>-linux-x64.tar.gz` | Linux x86_64 |
+| `openu3v-<version>-linux-arm64.tar.gz` | Linux ARM64 (Raspberry Pi 5, Jetson) |
+| `openu3v-<version>-macos-arm64.zip` | macOS, Apple silicon |
+| `openu3v-<version>-macos-x64.zip` | macOS, Intel |
+| `openu3v-<version>-python.zip` | Python 3.8+ package, with the native library for every platform above |
 
-| Platform | Architecture | Status |
-| :--- | :--- | :--- |
-| Windows 10 / 11 | x64 | ✅ Fully Supported |
+Each release also lists a `SHA256SUMS.txt` file for checking the downloads.
 
 ---
 
-## 3. Windows Driver Switching (InnoMaker SDK ↔ eBUS Player)
+## 3. Windows Driver Switching (openu3v ↔ eBUS Player)
 
-On Windows, the **InnoMaker SDK** uses the **WinUSB** driver, while **eBUS Player / eBUS SDK** installs its own **Pleora USB** driver. These two drivers are mutually exclusive — only one can be active at a time for the same device.
+On Windows, **openu3v** uses the **WinUSB** driver, while **eBUS Player / eBUS SDK** installs its own **Pleora USB** driver. These two drivers are mutually exclusive — only one can be active at a time for the same device.
 
 **Step 1: Uninstall the current driver**
 
@@ -94,7 +94,7 @@ On Windows, the **InnoMaker SDK** uses the **WinUSB** driver, while **eBUS Playe
 
 **Step 2: Install the target driver**
 
-- **Switch to InnoMaker SDK (WinUSB):** Run `tools\zadig-2.9.exe` from the `u3v-sdk-2.3.2-windows-x64` package, select the camera device, choose **WinUSB**, and click **Install Driver**.
+- **Switch to openu3v (WinUSB):** Download Zadig from [zadig.akeo.ie](https://zadig.akeo.ie/), select the camera device, choose **WinUSB**, and click **Install Driver**. Step-by-step instructions: [WinUSB driver installation](https://github.com/anonymouselojz/openu3v/blob/main/docs/WINUSB_DRIVER_INSTALL.md).
 - **Switch to eBUS Player (Pleora USB):** Launch the eBUS SDK installer or eBUS Player — it will automatically install the Pleora USB driver on first run.
 
 > **Tip:** If the camera is not recognized after switching, try unplugging and replugging the USB cable, or restart the computer.
@@ -128,10 +128,12 @@ The U3V-CAM-IMX296 is 100% USB3 Vision / GenICam compliant and works out-of-the-
 
 ### Pre-installed OS Image for Raspberry Pi 5
 
-A pre-configured Raspberry Pi 5 OS image with all software (InnoMaker SDK, eBUS Player, Aravis) pre-installed is available for download:
+A pre-configured Raspberry Pi 5 OS image with eBUS Player and Aravis pre-installed is available for download:
 
 **Download**: [https://www.jianguoyun.com/p/DXuEVqMQpdSrBxiqmp0GIAA](https://www.jianguoyun.com/p/DXuEVqMQpdSrBxiqmp0GIAA)  
 **Password**: `uwpui3`
+
+> To use openu3v on the Raspberry Pi 5, install the Linux ARM64 package from the [latest openu3v release](https://github.com/anonymouselojz/openu3v/releases/latest).
 
 ---
 
@@ -139,14 +141,6 @@ A pre-configured Raspberry Pi 5 OS image with all software (InnoMaker SDK, eBUS 
 
 | Directory / File | Purpose |
 | :--- | :--- |
-| [`InnoMaker_SDK/`](./InnoMaker_SDK/) | InnoMaker U3V SDK v2.3.2 packages (Windows 10/11 x64 C/C++ SDK and Windows Python package) |
-| [`InnoMaker_SDK/DELIVERY_OVERVIEW.md`](./InnoMaker_SDK/DELIVERY_OVERVIEW.md) | Full SDK documentation: package contents, installation, API reference |
-| [`InnoMaker_SDK/RELEASE_NOTES.md`](./InnoMaker_SDK/RELEASE_NOTES.md) | SDK changelog and version history |
-| [`InnoMaker_SDK/DLL_USAGE.md`](./InnoMaker_SDK/DLL_USAGE.md) | C/C++ and Python library integration guide |
-| [`InnoMaker_SDK/TRIGGER_USAGE.md`](./InnoMaker_SDK/TRIGGER_USAGE.md) | External hardware trigger guide (wiring, Arduino, Pi, Jetson, STM32, PLC) |
-| [`InnoMaker_SDK/WHATS_NEW.md`](./InnoMaker_SDK/WHATS_NEW.md) | Customer-facing summary of improvements across SDK versions |
-| [`InnoMaker_SDK/u3v-sdk-2.3.2-windows-x64.zip`](./InnoMaker_SDK/u3v-sdk-2.3.2-windows-x64.zip) | Windows 10/11 x64 C/C++ SDK + Qt6 viewer, fully self-contained (~24 MB) |
-| [`InnoMaker_SDK/u3v-sdk-2.3.2-python-windows-x64.zip`](./InnoMaker_SDK/u3v-sdk-2.3.2-python-windows-x64.zip) | Windows 10/11 x64 Python 3.8+ package with the bundled Windows native library (~0.2 MB) |
 | [`eBusPlayer&Aravis_PI5_Linux/`](./eBusPlayer%26Aravis_PI5_Linux/) | eBUS Player and Aravis packages for Raspberry Pi 5 / Linux |
 | [`eBusPlayer_Win/`](./eBusPlayer_Win/) | Windows eBUS Player download links |
 | [`PreInstalled-IMG-PI5/`](./PreInstalled-IMG-PI5/) | Download link for pre-configured Raspberry Pi 5 OS image |
