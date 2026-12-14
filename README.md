@@ -40,18 +40,7 @@ The camera is 100% compliant with **USB3 Vision v1.0** and **GenICam 3.x** stand
 
 ## 1. Hardware
 
-### 6-pin Hirose Connector Pinout (HR10A-7R-6P)
-
-| Pin | Signal | Description |
-| :--- | :--- | :--- |
-| 1 | GPIO_B33 | Reserved |
-| 2 | Trig + | Opto-isolated Trigger Input (+) |
-| 3 | GPIO_A33 | Reserved |
-| 4 | STROBE + | Opto-isolated Strobe Output (+) |
-| 5 | STROBE - / Trig - | Opto-isolated I/O Ground |
-| 6 | GND | System Ground |
-
-For detailed hardware dimensions, connector parameters, and wiring diagrams, refer to the [U3V-CAM-IMX296 User Manual V1.2.pdf](./U3V-CAM-IMX296%20User%20Manual%20V1.2.pdf).
+Hardware specifications, dimensions, the 6-pin Hirose trigger/strobe connector pinout, cables and wiring diagrams are in the [U3V-CAM-IMX296 User Manual](https://github.com/INNO-MAKER/u3v-cam-imx296/blob/main/docs/U3V-CAM-IMX296-User-Manual.md).
 
 ---
 
@@ -145,7 +134,7 @@ A pre-configured Raspberry Pi 5 OS image with eBUS Player and Aravis pre-install
 | [`eBusPlayer_Win/`](./eBusPlayer_Win/) | Windows eBUS Player download links |
 | [`PreInstalled-IMG-PI5/`](./PreInstalled-IMG-PI5/) | Download link for pre-configured Raspberry Pi 5 OS image |
 | [`images/`](./images/) | Product images |
-| [`U3V-CAM-IMX296 User Manual V1.2.pdf`](./U3V-CAM-IMX296%20User%20Manual%20V1.2.pdf) | Complete hardware and software documentation |
+| [`docs/U3V-CAM-IMX296-User-Manual.md`](./docs/U3V-CAM-IMX296-User-Manual.md) | User manual: hardware, trigger and strobe, eBUS Player, operation guide |
 
 ---
 
