@@ -46,15 +46,14 @@ Hardware specifications, dimensions, the 6-pin Hirose trigger/strobe connector p
 
 ## 2. Software: openu3v
 
-The camera software for the U3V-CAM-IMX296 is **[openu3v](https://github.com/anonymouselojz/openu3v)**, an open-source USB3 Vision SDK with a C library, a Python package and a live camera viewer. The U3V-CAM-IMX296 is one of its verified cameras.
+The camera software for the U3V-CAM-IMX296 is **[openu3v](https://github.com/anonymouselojz/openu3v-releases)**, a free USB3 Vision SDK with a C library, a Python package and a live camera viewer. The U3V-CAM-IMX296 is one of its verified cameras.
 
-*   **Downloads**: [openu3v releases](https://github.com/anonymouselojz/openu3v/releases/latest)
-*   **Website**: [openu3v.dev](https://openu3v.dev)
-*   **Documentation**: [library guide](https://github.com/anonymouselojz/openu3v/blob/main/docs/DLL_USAGE.md) · [external trigger guide](https://github.com/anonymouselojz/openu3v/blob/main/docs/TRIGGER_USAGE.md) · [Python package](https://github.com/anonymouselojz/openu3v/blob/main/python/README.md)
+*   **Downloads**: [openu3v releases](https://github.com/anonymouselojz/openu3v-releases/releases/latest)
+*   **Documentation**: [library guide](https://github.com/anonymouselojz/openu3v-releases/blob/main/docs/DLL_USAGE.md) · [external trigger guide](https://github.com/anonymouselojz/openu3v-releases/blob/main/docs/TRIGGER_USAGE.md) · [Python package](https://github.com/anonymouselojz/openu3v-releases/blob/main/docs/PYTHON_USAGE.md)
 
 ### Available Packages
 
-Each package contains the camera library, the `u3v_viewer` application and the C examples. Download them from the [latest release](https://github.com/anonymouselojz/openu3v/releases/latest).
+Each package contains the camera library, the `u3v_viewer` application and the C examples. Download them from the [latest release](https://github.com/anonymouselojz/openu3v-releases/releases/latest).
 
 | Package | Platform |
 | :--- | :--- |
@@ -83,7 +82,7 @@ On Windows, **openu3v** uses the **WinUSB** driver, while **eBUS Player / eBUS S
 
 **Step 2: Install the target driver**
 
-- **Switch to openu3v (WinUSB):** Download Zadig from [zadig.akeo.ie](https://zadig.akeo.ie/), select the camera device, choose **WinUSB**, and click **Install Driver**. Step-by-step instructions: [WinUSB driver installation](https://github.com/anonymouselojz/openu3v/blob/main/docs/WINUSB_DRIVER_INSTALL.md).
+- **Switch to openu3v (WinUSB):** Download Zadig from [zadig.akeo.ie](https://zadig.akeo.ie/), select the camera device, choose **WinUSB**, and click **Install Driver**. Step-by-step instructions: [WinUSB driver installation](https://github.com/anonymouselojz/openu3v-releases/blob/main/docs/WINUSB_DRIVER_INSTALL.md).
 - **Switch to eBUS Player (Pleora USB):** Launch the eBUS SDK installer or eBUS Player — it will automatically install the Pleora USB driver on first run.
 
 > **Tip:** If the camera is not recognized after switching, try unplugging and replugging the USB cable, or restart the computer.
@@ -122,7 +121,7 @@ A pre-configured Raspberry Pi 5 OS image with eBUS Player and Aravis pre-install
 **Download**: [https://www.jianguoyun.com/p/DXuEVqMQpdSrBxiqmp0GIAA](https://www.jianguoyun.com/p/DXuEVqMQpdSrBxiqmp0GIAA)  
 **Password**: `uwpui3`
 
-> To use openu3v on the Raspberry Pi 5, install the Linux ARM64 package from the [latest openu3v release](https://github.com/anonymouselojz/openu3v/releases/latest).
+> To use openu3v on the Raspberry Pi 5, install the Linux ARM64 package from the [latest openu3v release](https://github.com/anonymouselojz/openu3v-releases/releases/latest).
 
 ---
 
